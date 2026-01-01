@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rest Countries Explorer</title>
+
+    <!-- CSS inside the same file -->
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f0f2f5;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .search-box {
+            margin: 20px;
+        }
+
+        select, input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .card {
+            width: 250px;
+            background: white;
+            margin: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>🌍 Rest Countries Explorer</h1>
+
+    <form method="POST" class="search-box">
+        <select name="search_type">
+            <option value="name">Search by Name</option>
+            <option value="code">Search by Country Code</option>
+            <option value="capital">Search by Capital</option>
+            <option value="region">Search by Region</option>
+        </select>
+
+        <input type="text" name="query" placeholder="Enter search text...">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Jinja loop for Flask -->
+    <div class="container">
+        {% for c in countries %}
+            <div class="card">
+                <img src="{{ c.flags.png }}" alt="Flag">
+                <h2>{{ c.name.common }}</h2>
+                <p><strong>Capital:</strong> {{ c.capital[0] if c.capital else 'N/A' }}</p>
+                <p><strong>Region:</strong> {{ c.region }}</p>
+                <p><strong>Population:</strong> {{ c.population }}</p>
+                <p><strong>Country Code:</strong> {{ c.cca2 }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

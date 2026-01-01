@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Countries Explorer{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Discover the World</h1>
+        <p>Explore detailed information about every country on Earth. From capitals and currencies to languages and
+            flags.</p>
+        <div class="search-box">
+            <!-- Purely visual for the landing page, actual search can be Client-side on the /countries page or here via JS -->
+            <input type="text" id="landing-search" placeholder="Search for a country..." autocomplete="off">
+            <button class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="hero-actions">
+            <a href="/countries" class="btn-large">Start Exploring <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

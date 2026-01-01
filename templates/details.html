@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ country.name.common }} - Countries Explorer{% endblock %}
+
+{% block content %}
+<section class="country-details-section" style="padding: 4rem 2rem;">
+  <div class="container">
+    <a href="{{ url_for('countries_page') }}" class="btn-primary"
+      style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; text-decoration: none;">
+      <i class="fa-solid fa-arrow-left"></i> Back to Countries
+    </a>
+
+    <div class="modal-grid"
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <div class="modal-flag">
+        <img src="{{ country.flags.svg or country.flags.png }}" alt="Flag of {{ country.name.common }}"
+          style="width: 100%; max-width: 500px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      </div>
+      <div class="modal-details" style="display: flex; flex-direction: column; justify-content: center;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: #333;">{{ country.name.common }}</h2>
+
+        <div class="detail-row" style="margin-bottom: 0.8rem; display: flex; align-items: baseline; gap: 0.5rem;">
+          <span class="detail-label" style="font-weight: 600; color: #555;">Native Name:</span>
+          <span class="detail-value">
+            {% if country.name.nativeName %}
+            {{ country.name.nativeName.values() | list | first | attr('common') }}
+            {% else %}
+            {{ country.name.common }}
+            {% endif %}
+          </span>
+        </div>
+        <div class="detail-row" style="margin-bottom: 0.8rem;"><span class="detail-label"
+            style="font-weight: 600; color: #555;">Population:</span> <span class="detail-value">{{ country.population
+            }}</span></div>
+        <div class="detail-row" style="margin-bottom: 0.8rem;"><span class="detail-label"
+            style="font-weight: 600; color: #555;">Region:</span> <span class="detail-value">{{ country.region }}</span>
+        </div>
+        <div class="detail-row" style="margin-bottom: 0.8rem;"><span class="detail-label"
+            style="font-weight: 600; color: #555;">Sub Region:</span> <span class="detail-value">{{ country.subregion or
+            'N/A' }}</span></div>
+        <div class="detail-row" style="margin-bottom: 0.8rem;"><span class="detail-label"
+            style="font-weight: 600; color: #555;">Capital:</span> <span class="detail-value">{{ country.capital[0] if
+            country.capital else 'N/A' }}</span></div>
+        <div class="detail-row" style="margin-bottom: 0.8rem;">
+          <span class="detail-label" style="font-weight: 600; color: #555;">Currencies:</span>
+          <span class="detail-value">
+            {% if country.currencies %}
+            {% for currency in country.currencies.values() %}
+            {{ currency.name }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+            {% else %}
+            N/A
+            {% endif %}
+          </span>
+        </div>
+        <div class="detail-row" style="margin-bottom: 0.8rem;">
+          <span class="detail-label" style="font-weight: 600; color: #555;">Languages:</span>
+          <span class="detail-value">
+            {% if country.languages %}
+            {{ country.languages.values() | join(', ') }}
+            {% else %}
+            N/A
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="detail-row" style="margin-top: 1.5rem; border:none; justify-content: flex-start; gap: 1rem;">
+          <a href="https://www.google.com/maps/place/{{ country.name.common }}" target="_blank" class="btn-primary"
+            style="font-size: 0.9rem; text-decoration: none;">View on Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

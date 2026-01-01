@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}All Countries - Countries Explorer{% endblock %}
+
+{% block content %}
+<section class="countries-section">
+  <div class="container">
+    <div class="controls">
+      <form action="{{ url_for('countries_page') }}" method="GET" class="search-form">
+        <div class="search-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" name="search" id="country-search" placeholder="Search countries..."
+            value="{{ search_query }}">
+        </div>
+        <div class="filter-wrapper">
+          <select name="region" id="region-filter" onchange="this.form.submit()">
+            <option value="">All Regions</option>
+            <option value="Africa" {% if region_filter=='Africa' %}selected{% endif %}>Africa</option>
+            <option value="Americas" {% if region_filter=='Americas' %}selected{% endif %}>Americas</option>
+            <option value="Asia" {% if region_filter=='Asia' %}selected{% endif %}>Asia</option>
+            <option value="Europe" {% if region_filter=='Europe' %}selected{% endif %}>Europe</option>
+            <option value="Oceania" {% if region_filter=='Oceania' %}selected{% endif %}>Oceania</option>
+          </select>
+          <!-- Submit button hidden if using JS onchange, but good for accessibility/fallback -->
+          <noscript><button type="submit">Filter</button></noscript>
+        </div>
+      </form>
+    </div>
+
+    <div id="countries-grid" class="countries-grid">
+      {% if countries %}
+      {% for country in countries %}
+      <a href="{{ url_for('country_details', name=country.name.common) }}" class="country-card"
+        style="text-decoration: none; color: inherit;">
+        <div class="flag-container">
+          <img src="{{ country.flags.svg or country.flags.png }}" alt="Flag of {{ country.name.common }}"
+            loading="lazy">
+        </div>
+        <div class="card-body">
+          <h3 class="country-name">{{ country.name.common }}</h3>
+          <div class="country-info">
+            <p><span>Population:</span> {{ country.population }}</p>
+            <p><span>Region:</span> {{ country.region }}</p>
+            <p><span>Capital:</span> {{ country.capital[0] if country.capital else 'N/A' }}</p>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+      {% else %}
+      <p class="no-results">No countries found matching your criteria.</p>
+      {% endif %}
+    </div>
+
+    <div class="pagination-container">
+      {% if current_page > 1 %}
+      <a href="{{ url_for('countries_page', page=current_page-1, search=search_query, region=region_filter) }}"
+        class="btn-pagination"><i class="fa-solid fa-chevron-left"></i> Previous</a>
+      {% else %}
+      <button class="btn-pagination" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+      {% endif %}
+
+      <span id="page-info">Page {{ current_page }} of {{ total_pages }}</span>
+
+      {% if current_page < total_pages %} <a
+        href="{{ url_for('countries_page', page=current_page+1, search=search_query, region=region_filter) }}"
+        class="btn-pagination">Next <i class="fa-solid fa-chevron-right"></i></a>
+        {% else %}
+        <button class="btn-pagination" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+        {% endif %}
+    </div>
+    {% endblock %}
